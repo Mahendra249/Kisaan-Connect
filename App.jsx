@@ -15,7 +15,7 @@ function AppNavigator() {
         name="WelcomePage"
         component={OnboardingScreen}
         options={{ headerShown: false }}
-      />
+      />=*
       <Stack.Screen
         name="Login"
         component={LoginScreen}

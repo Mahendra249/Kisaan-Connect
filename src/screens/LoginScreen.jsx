@@ -1,271 +1,137 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   StyleSheet,
-  ScrollView,
-  StatusBar,
-  Platform,
-  Image,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+  TextInput,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const LoginScreen = ({ navigation }) => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState('');
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
-      <ScrollView
-        contentContainerStyle={styles.scrollContainer}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Header */}
-        <View style={styles.header}>
-          <View style={styles.iconCircle}>
-             <Image style={{height:100, width:100}} source={require("../assets/Images/logo.png")}/>
-          </View>
-          <Text style={styles.title}>Welcome Back </Text>
-          <Text style={styles.subtitle}>Login to continue your learning</Text>
-        </View>
-
-        {/* Form */}
-        <View style={styles.formContainer}>
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Email</Text>
+      <View style={styles.header}>
+        <Text style={styles.logo}>🌾</Text>
+        <Text style={styles.language}>English</Text>
+      </View>
+      <View style={styles.content}>
+        <Text style={styles.title}>Welcome to the Farmer's</Text>
+        <Text style={styles.title}>Marketplace</Text>
+        <Text style={styles.subtitle}>
+          Enter your mobile number to continue
+        </Text>
+        <View style={styles.inputGroup}>
+          <Text style={styles.inputLabel}>Mobile Number</Text>
+          <View style={styles.phoneRow}>
+            <Text style={styles.countryCode}>+91</Text>
             <TextInput
-              style={styles.input}
-              placeholder="example@mail.com"
-              placeholderTextColor="#a0a0a0"
-              keyboardType="email-address"
-              autoCapitalize="none"
-              value={email}
-              onChangeText={setEmail}
+              style={styles.textInput}
+              keyboardType="phone-pad"
+              placeholder="98765 43210"
+              placeholderTextColor="#999"
+              value={phoneNumber}
+              onChangeText={setPhoneNumber}
             />
           </View>
-
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Password</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="Enter your password"
-              placeholderTextColor="#a0a0a0"
-              secureTextEntry
-              value={password}
-              onChangeText={setPassword}
-            />
-          </View>
-
-          <TouchableOpacity style={styles.forgotPassword}>
-            <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.button}
-            activeOpacity={0.8}
-            onPress={() => navigation.replace("Main")}
-          >
-            <Text style={styles.buttonText}>Login</Text>
-          </TouchableOpacity>
-
-          {/* Divider */}
-          <View style={styles.dividerContainer}>
-            <View style={styles.divider} />
-            <Text style={styles.dividerText}>or continue with</Text>
-            <View style={styles.divider} />
-          </View>
-
-          {/* Social Login */}
-          <TouchableOpacity style={styles.socialButton} activeOpacity={0.8}>
-            <Image
-              source={require("../assets/Images/google.png")}
-              style={styles.socialIcon}
-            />
-            <Text style={styles.socialButtonText}>Google</Text>
-          </TouchableOpacity>
         </View>
-
-        {/* Footer */}
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            Don’t have an account?{" "}
-            <Text
-              style={styles.linkText}
-              onPress={() => navigation.navigate("Signup")}
-            >
-              Sign up
-            </Text>
-          </Text>
-        </View>
-
-        <View style={styles.bottomSpace} />
-      </ScrollView>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => navigation.replace('MainTabs')}
+        >
+          <Text style={styles.buttonText}>Get OTP</Text>
+        </TouchableOpacity>
+      </View>
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>Terms of Service Privacy Policy</Text>
+      </View>
     </SafeAreaView>
   );
 };
 
-export default LoginScreen;
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
-  },
-  scrollContainer: {
-    paddingHorizontal: 20,
-    flexGrow: 1,
-    justifyContent: "center",
+    backgroundColor: '#fff',
   },
   header: {
-    alignItems: "center",
-    marginTop: 20,
-    marginBottom: 30,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingTop: 44,
   },
-  iconCircle: {
-    // backgroundColor: "#dce7ffff",
-    // width: 78,
-    // height: 78,
-    borderRadius: 20,
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor:"white",
-    marginBottom: 16,
-    ...Platform.select({
-      ios: {
-        shadowColor: "#2563eb",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.25,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 5,
-      },
-    }),
+  logo: {
+    fontSize: 28,
   },
-  iconText: {
-    fontSize: 32,
+  language: {
+    fontSize: 14,
+    color: '#2D5F3F',
+  },
+  content: {
+    paddingHorizontal: 24,
+    paddingTop: 40,
   },
   title: {
-    fontSize: 26,
-    fontWeight: "700",
-    color: "#1e293b",
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#111',
   },
   subtitle: {
-    fontSize: 13,
-    color: "#64748b",
-    marginTop: 8,
-    textAlign: "center",
-  },
-  formContainer: {
-    width: "100%",
-    marginTop: 10,
+    marginTop: 12,
+    color: '#666',
+    lineHeight: 24,
   },
   inputGroup: {
-    marginBottom: 18,
+    marginTop: 32,
   },
-  label: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "#475569",
-    marginBottom: 6,
-    marginLeft: 2,
+  inputLabel: {
+    fontSize: 13,
+    color: '#666',
+    marginBottom: 10,
   },
-  input: {
-    height: 44,
+  phoneRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     borderWidth: 1,
-    borderColor: "#dfe3e8",
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    backgroundColor: "#f8fafc",
-    fontSize: 14,
-    color: "#1e293b",
+    borderColor: '#E3E3E3',
+    borderRadius: 12,
+    backgroundColor: '#F8F8F8',
+    paddingHorizontal: 14,
+    paddingVertical: 16,
   },
-  forgotPassword: {
-    alignSelf: "flex-end",
-    marginBottom: 18,
+  countryCode: {
+    fontSize: 16,
+    color: '#111',
+    marginRight: 14,
   },
-  forgotPasswordText: {
-    color: "#2563eb",
-    fontSize: 12,
-    fontWeight: "600",
+  textInput: {
+    flex: 1,
+    fontSize: 16,
+    color: '#111',
   },
   button: {
-    height: 45,
-    backgroundColor: "#2563eb",
-    borderRadius: 12,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 14,
-    ...Platform.select({
-      ios: {
-        shadowColor: "#2563eb",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 6,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
+    marginTop: 30,
+    backgroundColor: '#2D5F3F',
+    paddingVertical: 16,
+    borderRadius: 14,
+    alignItems: 'center',
   },
   buttonText: {
-    color: "#fff",
-    fontSize: 15,
-    fontWeight: "700",
-    letterSpacing: 0.3,
-  },
-  dividerContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginVertical: 16,
-  },
-  divider: {
-    flex: 1,
-    height: 1,
-    backgroundColor: "#e2e8f0",
-  },
-  dividerText: {
-    marginHorizontal: 12,
-    color: "#94a3b8",
-    fontSize: 12,
-  },
-  socialButton: {
-    height: 45,
-    backgroundColor: "#fff",
-    borderRadius: 10,
-    borderWidth: 1,
-    marginTop:8,
-    borderColor: "#e2e8f0",
-    alignItems: "center",
-    justifyContent: "center",
-    flexDirection: "row",
-  },
-  socialIcon: {
-    width: 18,
-    height: 18,
-    marginRight: 10,
-  },
-  socialButtonText: {
-    color: "#475569",
-    fontSize: 14,
-    fontWeight: "600",
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
   },
   footer: {
-    marginTop: 20,
-    alignItems: "center",
+    alignItems: 'center',
+    paddingVertical: 24,
   },
   footerText: {
-    color: "#64748b",
-    fontSize: 13,
-  },
-  linkText: {
-    color: "#2563eb",
-    fontWeight: "700",
-  },
-  bottomSpace: {
-    height: 30,
+    color: '#999',
+    fontSize: 12,
   },
 });
+
+export default LoginScreen;

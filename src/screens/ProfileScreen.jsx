@@ -1,175 +1,256 @@
-// ProfileScreen.js
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
+  StyleSheet,
+  SafeAreaView,
+  TouchableOpacity,
   ScrollView,
   Image,
-  TouchableOpacity,
-  StyleSheet,
-  Platform,
-  Alert,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import Header from '../components/Header';
 
-// Reusable ListItem component
-const ListItem = ({ image, title, subtitle, icon, iconBg }) => (
-  <TouchableOpacity style={styles.listItem}>
-    {image ? (
-      <Image source={{ uri: image }} style={styles.listItemImage} />
-    ) : (
-      <View
-        style={[
-          styles.iconContainer,
-          { backgroundColor: iconBg || '#2563eb22' },
-        ]}
-      >
-        {icon && <Ionicons name={icon} size={20} color="#2563eb" />}
-      </View>
-    )}
-    <View style={styles.listItemContent}>
-      <Text style={styles.listItemTitle}>{title}</Text>
-      <Text style={styles.listItemSubtitle}>{subtitle}</Text>
-    </View>
-    <Ionicons name="chevron-forward" size={20} color="#94a3b8" />
-  </TouchableOpacity>
-);
+const ProfileScreen = () => {
+  const profileData = {
+    name: 'Ram Ram Mahendra Ji',
+    location: 'Rampur Village',
+    rating: 4.8,
+    reviews: 124,
+    rentals: 12,
+    transactions: 45,
+  };
 
-export default function ProfileScreen() {
-  const [watchedClasses, setWatchedClasses] = useState([
-    {
-      title: 'Leadership Mastery',
-      subtitle: '12 Lessons',
-      image: 'https://i.pravatar.cc/150?img=12',
-    },
-  ]);
-
-  const [attemptedTests, setAttemptedTests] = useState([
-    {
-      title: 'GK Test',
-      subtitle: 'May 25, 2024 - 10:00 AM',
-      icon: 'flask-outline',
-      iconBg: '#2563eb22',
-    },
-    {
-      title: 'Current Affair Test',
-      subtitle: 'May 25, 2024 - 10:00 AM',
-      icon: 'flask-outline',
-      iconBg: '#2563eb22',
-    },
-    {
-      title: 'History Test',
-      subtitle: 'May 25, 2024 - 10:00 AM',
-      icon: 'flask-outline',
-      iconBg: '#2563eb22',
-    },
-  ]);
+  const menuItems = [
+    { id: '1', icon: 'heart', label: 'My Favorites', color: '#FF6B6B' },
+    { id: '2', icon: 'document', label: 'My Listings', color: '#4ECDC4' },
+    { id: '3', icon: 'bookmark', label: 'My Rentals', color: '#45B7D1' },
+    { id: '4', icon: 'wallet', label: 'Payment Methods', color: '#96CEB4' },
+    { id: '5', icon: 'settings', label: 'Settings', color: '#FFEAA7' },
+    { id: '6', icon: 'help-circle', label: 'Help & Support', color: '#DFE6E9' },
+  ];
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <Header
-        title="Profile"
-        showNotification={true}
-        onNotificationPress={() => alert('Notifications!')}
-      />
-
-      <ScrollView contentContainerStyle={{ padding: 16 }}>
-        {/* Profile Image */}
-        <View style={styles.profileContainer}>
-          <View style={styles.profileImageWrapper}>
-            <Image
-              source={{ uri: 'https://i.pravatar.cc/150?img=12' }}
-              style={styles.profileImage}
-            />
-            <TouchableOpacity style={styles.editButton}>
-              <Ionicons name="pencil-outline" size={16} color="#fff" />
-            </TouchableOpacity>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Profile Header */}
+        <View style={styles.profileHeader}>
+          <View style={styles.avatarContainer}>
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>R</Text>
+            </View>
           </View>
-          <Text style={styles.profileName}>Ethan Carter</Text>
-          <Text style={styles.profileEmail}>ethan.carter@email.com</Text>
+          <Text style={styles.profileName}>{profileData.name}</Text>
+          <Text style={styles.profileLocation}>📍 {profileData.location}</Text>
+
+          {/* Rating */}
+          <View style={styles.ratingSection}>
+            <View style={styles.ratingBox}>
+              <Ionicons name="star" size={16} color="#FFD700" />
+              <Text style={styles.ratingNumber}>{profileData.rating}</Text>
+              <Text style={styles.ratingText}>({profileData.reviews})</Text>
+            </View>
+          </View>
         </View>
 
-        {/* Watched Classes */}
-        <Text style={styles.sectionTitle}>Watched Classes</Text>
-        {watchedClasses.map((cls, index) => (
-          <ListItem
-            key={index}
-            title={cls.title}
-            subtitle={cls.subtitle}
-            image={cls.image}
-          />
-        ))}
+        {/* Stats */}
+        <View style={styles.statsContainer}>
+          <View style={styles.statItem}>
+            <Text style={styles.statNumber}>{profileData.rentals}</Text>
+            <Text style={styles.statLabel}>Rentals</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Text style={styles.statNumber}>{profileData.transactions}</Text>
+            <Text style={styles.statLabel}>Transactions</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Text style={styles.statNumber}>Active</Text>
+            <Text style={styles.statLabel}>Status</Text>
+          </View>
+        </View>
 
-        {/* Attempted Tests */}
-        <Text style={styles.sectionTitle}>Attempted Tests</Text>
-        {attemptedTests.map((test, index) => (
-          <ListItem
-            key={index}
-            title={test.title}
-            subtitle={test.subtitle}
-            icon={test.icon}
-            iconBg={test.iconBg}
-          />
-        ))}
+        {/* Edit Profile Button */}
+        <TouchableOpacity style={styles.editButton}>
+          <Ionicons name="create" size={18} color="#fff" />
+          <Text style={styles.editButtonText}>Edit Profile</Text>
+        </TouchableOpacity>
+
+        {/* Menu Items */}
+        <View style={styles.menuSection}>
+          {menuItems.map(item => (
+            <TouchableOpacity key={item.id} style={styles.menuItem}>
+              <View style={[styles.menuIcon, { backgroundColor: item.color }]}>
+                <Ionicons name={item.icon} size={20} color="#fff" />
+              </View>
+              <Text style={styles.menuLabel}>{item.label}</Text>
+              <Ionicons name="chevron-forward" size={20} color="#999" />
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* Logout Button */}
+        <TouchableOpacity style={styles.logoutButton}>
+          <Ionicons name="log-out" size={18} color="#FF6B6B" />
+          <Text style={styles.logoutButtonText}>Logout</Text>
+        </TouchableOpacity>
+
+        <View style={{ height: 20 }} />
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f0f4f8' },
-  profileContainer: { alignItems: 'center', marginBottom: 20 },
-  profileImageWrapper: { position: 'relative' },
-  profileImage: { width: 100, height: 100, borderRadius: 50, marginBottom: 8 },
-  editButton: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: '#2563eb',
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+    paddingTop: 0,
+  },
+  profileHeader: {
+    backgroundColor: '#fff',
+    paddingVertical: 30,
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e0e0e0',
+  },
+  avatarContainer: {
+    marginBottom: 12,
+  },
+  avatar: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: '#2d5016',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  profileName: { fontSize: 18, fontWeight: '700', color: '#1e293b' },
-  profileEmail: { fontSize: 12, color: '#64748b' },
-  sectionTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#1e293b',
-    marginVertical: 12,
+  avatarText: {
+    color: '#fff',
+    fontSize: 36,
+    fontWeight: '600',
   },
-  listItem: {
+  profileName: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#333',
+    marginBottom: 4,
+  },
+  profileLocation: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 12,
+  },
+  ratingSection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  ratingBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF9E6',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+  },
+  ratingNumber: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#333',
+    marginLeft: 4,
+  },
+  ratingText: {
+    fontSize: 12,
+    color: '#666',
+    marginLeft: 4,
+  },
+  statsContainer: {
+    flexDirection: 'row',
+    backgroundColor: '#fff',
+    marginHorizontal: 16,
+    marginVertical: 12,
+    borderRadius: 12,
+    overflow: 'hidden',
+    elevation: 2,
+  },
+  statItem: {
+    flex: 1,
+    paddingVertical: 16,
+    alignItems: 'center',
+    borderRightWidth: 1,
+    borderRightColor: '#e0e0e0',
+  },
+  statNumber: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#2d5016',
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#666',
+    marginTop: 4,
+  },
+  editButton: {
+    backgroundColor: '#2d5016',
+    marginHorizontal: 16,
+    marginTop: 12,
+    paddingVertical: 12,
+    borderRadius: 8,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  editButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+    marginLeft: 8,
+  },
+  menuSection: {
+    marginTop: 20,
+    paddingHorizontal: 16,
+  },
+  menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 10,
-    marginBottom: 10,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.08,
-        shadowRadius: 3,
-      },
-      android: { elevation: 2 },
-    }),
-  },
-  listItemImage: { width: 50, height: 50, borderRadius: 10, marginRight: 10 },
-  iconContainer: {
-    width: 50,
-    height: 50,
+    paddingHorizontal: 12,
+    paddingVertical: 14,
+    marginBottom: 8,
     borderRadius: 10,
+    elevation: 1,
+  },
+  menuIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 10,
+    marginRight: 12,
   },
-  listItemContent: { flex: 1 },
-  listItemTitle: { fontSize: 14, fontWeight: '600', color: '#1e293b' },
-  listItemSubtitle: { fontSize: 10, color: '#64748b', marginTop: 2 },
+  menuLabel: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#333',
+  },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#fff',
+    marginHorizontal: 16,
+    marginTop: 20,
+    paddingVertical: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#FF6B6B',
+  },
+  logoutButtonText: {
+    color: '#FF6B6B',
+    fontSize: 14,
+    fontWeight: '600',
+    marginLeft: 8,
+  },
 });
+
+export default ProfileScreen;

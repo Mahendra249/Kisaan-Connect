@@ -3,238 +3,233 @@ import {
   View,
   ScrollView,
   Text,
-  TextInput,
   Image,
   TouchableOpacity,
   StyleSheet,
-  SafeAreaView,
   FlatList,
+  Dimensions,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-const HomeScreen = () => {
+const { width } = Dimensions.get('window');
+const CARD_WIDTH = width * 0.42;
+const BANNER_WIDTH = width * 0.72;
+
+const HomeScreen = ({ navigation }) => {
   const categories = [
-    { id: '1', name: 'Tractor', icon: 'tractor', color: '#FFE4CC' },
-    { id: '2', name: 'Seeds', icon: 'leaf', color: '#CCF0E0' },
-    { id: '3', name: 'Tools', icon: 'hammer-wrench', color: '#CCE5FF' },
-    { id: '4', name: 'Machines', icon: 'gear', color: '#F0CCF5' },
-    { id: '5', name: 'Trolley', icon: 'cart', color: '#FFE8CC' },
-    { id: '6', name: 'Extras', icon: 'sliders-h', color: '#CCF0E8' },
-    { id: '7', name: 'Rent', icon: 'calendar', color: '#FFE0E8' },
-    { id: '8', name: 'Bio', icon: 'leaf', color: '#D4F5E0' },
+    { id: '1', name: 'Seeds', icon: 'seed-outline' },
+    { id: '2', name: 'Tractors', icon: 'tractor' },
+    { id: '3', name: 'Tools', icon: 'hammer-screwdriver' },
+    { id: '4', name: 'Irrigation', icon: 'water-outline' },
+    { id: '5', name: 'Fertilizers', icon: 'flask-outline' },
+    { id: '6', name: 'Rentals', icon: 'hand-coin-outline' },
   ];
 
-  const nearbyListings = [
+  const banners = [
     {
       id: '1',
-      name: 'Mahindra 575 DI',
-      image: require('../assets/Images/tractor.png'),
-      price: '₹2.4L',
-      distance: '4 km away',
-      village: 'Village: Rampur',
-      verified: true,
-    },
-    {
-      id: '2',
-      name: 'Hybrid Seeds',
+      title: 'SEEED\nSALE',
+      subtitle: 'Monsoon Seed Sale',
+      desc: 'Up to 30% off on all seeds',
       image: require('../assets/Images/seeds.png'),
-      price: '₹500/kg',
-      distance: '2.5 km away',
-      village: 'Village: Dhanpur',
-      verified: false,
-    },
-  ];
-
-  const popularRentals = [
-    {
-      id: '1',
-      name: 'Combine Harvester',
-      image: require('../assets/Images/harvester.png'),
-      price: '₹800/hour',
-      description: 'Available for Wheat season',
+      bg: '#2d5016',
+      screen: 'SeedMarket',
     },
     {
       id: '2',
-      name: 'Water Pump Set',
-      image: require('../assets/Images/waterpump.png'),
-      price: '₹400/day',
-      description: '5 HP Diesel Engine',
+      title: 'RENT\nNOW',
+      subtitle: 'Rent a Tractor',
+      desc: 'Flexible rental plans',
+      image: require('../assets/Images/tractor.png'),
+      bg: '#1a3a6e',
+      screen: 'RentHaal',
     },
   ];
 
-  const getIconComponent = iconName => {
-    const iconProps = { size: 30, color: '#333' };
-    switch (iconName) {
-      case 'tractor':
-        return <MaterialCommunityIcons name="tractor" {...iconProps} />;
-      case 'leaf':
-        return <MaterialCommunityIcons name="leaf" {...iconProps} />;
-      case 'hammer-wrench':
-        return <MaterialCommunityIcons name="hammer-wrench" {...iconProps} />;
-      case 'gear':
-        return <MaterialCommunityIcons name="cog" {...iconProps} />;
-      case 'cart':
-        return <MaterialCommunityIcons name="cart" {...iconProps} />;
-      case 'sliders-h':
-        return <MaterialCommunityIcons name="tune-vertical" {...iconProps} />;
-      case 'calendar':
-        return <MaterialCommunityIcons name="calendar" {...iconProps} />;
-      default:
-        return <MaterialCommunityIcons name="help-circle" {...iconProps} />;
-    }
-  };
+  const assetsNearYou = [
+    {
+      id: '1',
+      name: 'Iron Plow',
+      image: require('../assets/Images/tractor.png'),
+      price: '₹15,000',
+      distance: '5 km away',
+    },
+    {
+      id: '2',
+      name: 'Water Pump',
+      image: require('../assets/Images/waterpump.png'),
+      price: '₹8,500',
+      distance: '8 km away',
+    },
+    {
+      id: '3',
+      name: 'Mini Tiller',
+      image: require('../assets/Images/harvester.png'),
+      price: '₹12,000',
+      distance: '12 km away',
+    },
+  ];
+
+  const popularSeeds = [
+    {
+      id: '1',
+      name: 'Hybrid Wheat',
+      image: require('../assets/Images/seeds.png'),
+      price: '₹1,200 / 10kg',
+      seller: 'Varsho Agro',
+    },
+    {
+      id: '2',
+      name: 'Maize Seeds',
+      image: require('../assets/Images/seeds.png'),
+      price: '₹950 / 5kg',
+      seller: 'Kisan Seeds',
+    },
+    {
+      id: '3',
+      name: 'Tomato Seeds',
+      image: require('../assets/Images/seeds.png'),
+      price: '₹300 / kg',
+      seller: 'Green Farm',
+    },
+  ];
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-        {/* Header */}
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* ── Header ── */}
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <Ionicons name="location" size={24} color="#2d5016" />
-            <Text style={styles.headerTitle}>Kisaan Connect</Text>
+            <Ionicons name="location-sharp" size={18} color="#2d5016" />
+            <Text style={styles.headerLocation}>Pune, Maharashtra</Text>
+            <Ionicons name="chevron-down" size={14} color="#333" />
           </View>
-          <TouchableOpacity>
-            <Ionicons name="notifications" size={24} color="#333" />
+          <TouchableOpacity style={styles.bellBtn}>
+            <Ionicons name="notifications-outline" size={22} color="#333" />
           </TouchableOpacity>
         </View>
 
-        {/* Greeting Section */}
-        <View style={styles.greetingSection}>
-          <View style={styles.greetingText}>
-            <Text style={styles.greetingName}>Ram Ram Mahendra Ji</Text>
-            <Text style={styles.greetingSubtext}>Aapka din shubh ho!</Text>
-          </View>
-          <View style={styles.weatherBox}>
-            <MaterialCommunityIcons
-              name="white-balance-sunny"
-              size={20}
-              color="#2d5016"
-            />
-            <Text style={styles.temperature}>32°C</Text>
-            <Text style={styles.weatherType}>CLEAR{'\n'}SKY</Text>
-          </View>
-        </View>
-
-        {/* Search Bar */}
-        <View style={styles.searchBarContainer}>
+        {/* ── Search Bar (tappable — opens Search screen) ── */}
+        <TouchableOpacity
+          style={styles.searchBarContainer}
+          activeOpacity={0.8}
+          onPress={() => navigation.navigate('Search')}
+        >
           <Ionicons
             name="search"
-            size={20}
-            color="#999"
+            size={18}
+            color="#aaa"
             style={styles.searchIcon}
           />
-          <TextInput
-            style={styles.searchBar}
-            placeholder="Beej, Tractor Part, Machine Khoje..."
-            placeholderTextColor="#999"
-          />
-          <TouchableOpacity style={styles.micButton}>
-            <Ionicons name="mic" size={20} color="#fff" />
-          </TouchableOpacity>
-        </View>
+          <Text style={styles.searchPlaceholder}>
+            Search for crops, tools, tractors...
+          </Text>
+        </TouchableOpacity>
 
-        {/* Categories Section */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Categories</Text>
-            <TouchableOpacity>
-              <Text style={styles.viewAll}>View All</Text>
-            </TouchableOpacity>
-          </View>
-          <View style={styles.categoriesGrid}>
-            {categories.map(category => (
-              <TouchableOpacity key={category.id} style={styles.categoryItem}>
-                <View
-                  style={[
-                    styles.categoryBox,
-                    { backgroundColor: category.color },
-                  ]}
-                >
-                  {getIconComponent(category.icon)}
-                </View>
-                <Text style={styles.categoryName}>{category.name}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        {/* Nearby Listings Section */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Nearby Listings</Text>
-            <TouchableOpacity>
-              <Text style={styles.viewAll}>Map View</Text>
-            </TouchableOpacity>
-          </View>
-          <FlatList
-            horizontal
-            data={nearbyListings}
-            keyExtractor={item => item.id}
-            scrollEnabled={false}
-            renderItem={({ item }) => (
-              <TouchableOpacity style={styles.listingCard}>
-                <View style={styles.listingImageContainer}>
-                  <Image source={item.image} style={styles.listingImage} />
-                  <View style={styles.priceTag}>
-                    <Text style={styles.priceText}>{item.price}</Text>
-                  </View>
-                </View>
-                <View style={styles.listingInfo}>
-                  <Text style={styles.listingName}>{item.name}</Text>
-                  <View style={styles.listingDetails}>
-                    <Ionicons name="location" size={14} color="#666" />
-                    <Text style={styles.listingDistance}>{item.distance}</Text>
-                  </View>
-                  <View style={styles.listingVillage}>
-                    <Text style={styles.villageText}>{item.village}</Text>
-                    {item.verified && (
-                      <View style={styles.verifiedBadge}>
-                        <Text style={styles.verifiedText}>VERIFIED</Text>
-                      </View>
-                    )}
-                  </View>
-                </View>
-              </TouchableOpacity>
-            )}
-            showsHorizontalScrollIndicator={false}
-          />
-        </View>
-
-        {/* Popular Rentals Section */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Popular Rentals</Text>
-            <TouchableOpacity>
-              <Text style={styles.viewAll}>See Daily Rates</Text>
-            </TouchableOpacity>
-          </View>
-          {popularRentals.map(rental => (
-            <TouchableOpacity key={rental.id} style={styles.rentalCard}>
-              <Image source={rental.image} style={styles.rentalImage} />
-              <View style={styles.rentalInfo}>
-                <Text style={styles.rentalName}>{rental.name}</Text>
-                <Text style={styles.rentalDescription}>
-                  {rental.description}
-                </Text>
-                <Text style={styles.rentalPrice}>{rental.price}</Text>
+        {/* ── Banner Carousel ── */}
+        <FlatList
+          horizontal
+          data={banners}
+          keyExtractor={item => item.id}
+          showsHorizontalScrollIndicator={false}
+          snapToInterval={BANNER_WIDTH + 12}
+          decelerationRate="fast"
+          contentContainerStyle={styles.bannerList}
+          renderItem={({ item }) => (
+            <TouchableOpacity
+              style={[styles.bannerCard, { backgroundColor: item.bg }]}
+              activeOpacity={0.9}
+              onPress={() => item.screen && navigation.navigate(item.screen)}
+            >
+              <View style={styles.bannerTextBlock}>
+                <Text style={styles.bannerBig}>{item.title}</Text>
               </View>
-              <TouchableOpacity style={styles.bookButton}>
-                <Text style={styles.bookButtonText}>Book</Text>
-              </TouchableOpacity>
+              <Image source={item.image} style={styles.bannerImage} />
+            </TouchableOpacity>
+          )}
+        />
+
+        {/* Banner Subtitles row */}
+        <View style={styles.bannerSubRow}>
+          {banners.map(b => (
+            <View key={b.id} style={styles.bannerSubItem}>
+              <Text style={styles.bannerSubTitle}>{b.subtitle}</Text>
+              <Text style={styles.bannerSubDesc}>{b.desc}</Text>
+            </View>
+          ))}
+        </View>
+
+        {/* ── Browse by Category ── */}
+        <Text style={styles.sectionTitle}>Browse by Category</Text>
+        <View style={styles.categoryGrid}>
+          {categories.map(cat => (
+            <TouchableOpacity key={cat.id} style={styles.catItem}>
+              <View style={styles.catIconBox}>
+                <MaterialCommunityIcons
+                  name={cat.icon}
+                  size={28}
+                  color="#2d5016"
+                />
+              </View>
+              <Text style={styles.catLabel}>{cat.name}</Text>
             </TouchableOpacity>
           ))}
         </View>
 
-        {/* FAB Spacer */}
-        <View style={{ height: 30 }} />
-      </ScrollView>
+        {/* ── Assets Near You ── */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>Assets Near You</Text>
+          <TouchableOpacity>
+            <Text style={styles.seeAll}>See all</Text>
+          </TouchableOpacity>
+        </View>
+        <FlatList
+          horizontal
+          data={assetsNearYou}
+          keyExtractor={item => item.id}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.assetList}
+          renderItem={({ item }) => (
+            <TouchableOpacity style={styles.assetCard} activeOpacity={0.85}>
+              <Image source={item.image} style={styles.assetImage} />
+              <Text style={styles.assetName}>{item.name}</Text>
+              <Text style={styles.assetPrice}>{item.price}</Text>
+              <Text style={styles.assetDist}>{item.distance}</Text>
+            </TouchableOpacity>
+          )}
+        />
 
-      {/* Floating Action Button */}
-      <TouchableOpacity style={styles.fab}>
-        <Ionicons name="add" size={28} color="#fff" />
-      </TouchableOpacity>
+        {/* ── Popular Seeds ── */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>Popular Seeds</Text>
+          <TouchableOpacity>
+            <Text style={styles.seeAll}>See all</Text>
+          </TouchableOpacity>
+        </View>
+        <FlatList
+          horizontal
+          data={popularSeeds}
+          keyExtractor={item => item.id}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.assetList}
+          renderItem={({ item }) => (
+            <TouchableOpacity style={styles.seedCard} activeOpacity={0.85}>
+              <Image source={item.image} style={styles.seedImage} />
+              <Text style={styles.seedName}>{item.name}</Text>
+              <Text style={styles.seedPrice}>{item.price}</Text>
+              <Text style={styles.seedSeller}>{item.seller}</Text>
+            </TouchableOpacity>
+          )}
+        />
+
+        <View style={{ height: 24 }} />
+      </ScrollView>
     </SafeAreaView>
   );
 };
@@ -242,264 +237,223 @@ const HomeScreen = () => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
-    paddingTop: 0,
+    backgroundColor: '#fff',
   },
-  container: {
+  scrollView: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
-    paddingHorizontal: 16,
-    paddingTop: 8,
+    backgroundColor: '#fff',
   },
+  scrollContent: {
+    paddingBottom: 16,
+  },
+
+  /* Header */
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 16,
-    marginBottom: 20,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 12,
   },
   headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 4,
   },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#2d5016',
-    marginLeft: 8,
+  headerLocation: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#111',
+    marginLeft: 2,
+    marginRight: 2,
   },
-  greetingSection: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 20,
+  bellBtn: {
+    padding: 4,
   },
-  greetingText: {
-    flex: 1,
-  },
-  greetingName: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: '#333',
-  },
-  greetingSubtext: {
-    fontSize: 14,
-    color: '#666',
-    marginTop: 4,
-  },
-  weatherBox: {
-    backgroundColor: '#E8F3E8',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  temperature: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
-  },
-  weatherType: {
-    fontSize: 10,
-    color: '#666',
-    textAlign: 'center',
-    marginTop: 2,
-  },
+
+  /* Search */
   searchBarContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 25,
+    backgroundColor: '#f4f4f4',
+    borderRadius: 10,
+    marginHorizontal: 16,
     paddingHorizontal: 12,
-    marginBottom: 20,
-    borderColor: '#e0e0e0',
-    borderWidth: 1,
+    marginBottom: 16,
+    height: 44,
   },
   searchIcon: {
     marginRight: 8,
   },
-  searchBar: {
+  searchPlaceholder: {
     flex: 1,
-    paddingVertical: 12,
     fontSize: 14,
-    color: '#333',
+    color: '#aaa',
   },
-  micButton: {
-    backgroundColor: '#2d5016',
-    borderRadius: 50,
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
+
+  /* Banners */
+  bannerList: {
+    paddingLeft: 16,
+    paddingRight: 4,
+  },
+  bannerCard: {
+    width: BANNER_WIDTH,
+    height: 160,
+    borderRadius: 14,
+    marginRight: 12,
+    overflow: 'hidden',
+    flexDirection: 'row',
     alignItems: 'center',
+    paddingLeft: 20,
   },
-  section: {
+  bannerTextBlock: {
+    flex: 1,
+  },
+  bannerBig: {
+    fontSize: 28,
+    fontWeight: '900',
+    color: '#fff',
+    letterSpacing: 2,
+    lineHeight: 34,
+  },
+  bannerImage: {
+    width: 110,
+    height: 110,
+    resizeMode: 'cover',
+    borderRadius: 8,
+    marginRight: 10,
+  },
+  bannerSubRow: {
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    marginTop: 10,
     marginBottom: 20,
+    gap: 12,
+  },
+  bannerSubItem: {
+    width: BANNER_WIDTH,
+  },
+  bannerSubTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#111',
+  },
+  bannerSubDesc: {
+    fontSize: 12,
+    color: '#666',
+    marginTop: 1,
+  },
+
+  /* Categories */
+  sectionTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#111',
+    paddingHorizontal: 16,
+    marginBottom: 12,
   },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingHorizontal: 16,
     marginBottom: 12,
   },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
-  },
-  viewAll: {
-    fontSize: 12,
+  seeAll: {
+    fontSize: 13,
     color: '#2d5016',
-    fontWeight: '500',
+    fontWeight: '600',
   },
-  categoriesGrid: {
+  categoryGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    paddingHorizontal: 12,
+    marginBottom: 24,
   },
-  categoryItem: {
-    width: '22%',
+  catItem: {
+    width: '33.33%',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 20,
   },
-  categoryBox: {
-    width: 60,
-    height: 60,
-    borderRadius: 12,
+  catIconBox: {
+    width: 68,
+    height: 68,
+    borderRadius: 14,
+    backgroundColor: '#EDF7ED',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 8,
-  },
-  categoryName: {
-    fontSize: 12,
-    color: '#333',
-    textAlign: 'center',
-  },
-  listingCard: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    overflow: 'hidden',
-    marginRight: 12,
-    width: 160,
-    elevation: 2,
-  },
-  listingImageContainer: {
-    position: 'relative',
-  },
-  listingImage: {
-    width: '100%',
-    height: 140,
-    resizeMode: 'cover',
-  },
-  priceTag: {
-    position: 'absolute',
-    bottom: 10,
-    right: 10,
-    backgroundColor: '#2d5016',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 6,
-  },
-  priceText: {
-    color: '#fff',
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  listingInfo: {
-    padding: 10,
-  },
-  listingName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 4,
-  },
-  listingDetails: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 4,
-  },
-  listingDistance: {
-    fontSize: 12,
-    color: '#666',
-    marginLeft: 4,
-  },
-  listingVillage: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  villageText: {
-    fontSize: 11,
-    color: '#666',
-  },
-  verifiedBadge: {
-    backgroundColor: '#E8F5E9',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-  },
-  verifiedText: {
-    fontSize: 9,
-    color: '#2d5016',
-    fontWeight: '600',
-  },
-  rentalCard: {
-    flexDirection: 'row',
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 12,
-    alignItems: 'center',
-    elevation: 2,
-  },
-  rentalImage: {
-    width: 80,
-    height: 80,
-    borderRadius: 8,
-    marginRight: 12,
-    resizeMode: 'cover',
-  },
-  rentalInfo: {
-    flex: 1,
-  },
-  rentalName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 2,
-  },
-  rentalDescription: {
-    fontSize: 12,
-    color: '#666',
     marginBottom: 6,
   },
-  rentalPrice: {
+  catLabel: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: '#222',
+  },
+
+  /* Assets Near You */
+  assetList: {
+    paddingLeft: 16,
+    paddingRight: 4,
+    marginBottom: 24,
+  },
+  assetCard: {
+    width: CARD_WIDTH,
+    marginRight: 12,
+  },
+  assetImage: {
+    width: '100%',
+    height: CARD_WIDTH * 0.75,
+    borderRadius: 12,
+    resizeMode: 'cover',
+    backgroundColor: '#eee',
+    marginBottom: 8,
+  },
+  assetName: {
     fontSize: 14,
     fontWeight: '600',
+    color: '#111',
+  },
+  assetPrice: {
+    fontSize: 14,
+    fontWeight: '700',
     color: '#2d5016',
+    marginTop: 2,
   },
-  bookButton: {
-    backgroundColor: '#2d5016',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 6,
-  },
-  bookButtonText: {
-    color: '#fff',
+  assetDist: {
     fontSize: 12,
-    fontWeight: '600',
+    color: '#888',
+    marginTop: 2,
   },
-  fab: {
-    position: 'absolute',
-    bottom: 80,
-    right: 16,
-    backgroundColor: '#9FCD9F',
-    borderRadius: 50,
-    width: 56,
-    height: 56,
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 5,
+
+  /* Popular Seeds */
+  seedCard: {
+    width: CARD_WIDTH,
+    marginRight: 12,
+  },
+  seedImage: {
+    width: '100%',
+    height: CARD_WIDTH * 0.75,
+    borderRadius: 12,
+    resizeMode: 'cover',
+    backgroundColor: '#222',
+    marginBottom: 8,
+  },
+  seedName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#111',
+  },
+  seedPrice: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#2d5016',
+    marginTop: 2,
+  },
+  seedSeller: {
+    fontSize: 12,
+    color: '#888',
+    marginTop: 2,
   },
 });
 
